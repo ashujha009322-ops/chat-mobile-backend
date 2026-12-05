@@ -1,8 +1,8 @@
 /* ============================================================================
  * WHAT THIS FILE DOES:
  * This is the main starting point of the backend server. It turns on the web
- * server, connects the instant live-chat walkie-talkie system (Socket.io),
- * and activates all chat room web addresses.
+ * server, safely handles empty POST requests from the mobile app, connects
+ * the instant live-chat system (Socket.io), and activates all room routes.
  * ============================================================================ */
 
 require("dotenv").config();
@@ -20,6 +20,24 @@ async function startServer() {
       origin: "*",
       methods: ["GET", "POST", "OPTIONS"],
     });
+
+    // Allow POST requests with "Content-Type: application/json" and an empty body
+    fastify.addContentTypeParser(
+      "application/json",
+      { parseAs: "string" },
+      (req, body, done) => {
+        if (!body || body.trim() === "") {
+          return done(null, {});
+        }
+        try {
+          const parsed = JSON.parse(body);
+          done(null, parsed);
+        } catch (err) {
+          err.statusCode = 400;
+          done(err, undefined);
+        }
+      },
+    );
 
     // Health check endpoint
     fastify.get("/health", async () => {
