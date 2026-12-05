@@ -1,0 +1,22 @@
+{
+  "name": "chat-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "expo-server-sdk": "^8.0.0",
+    "fastify": "^5.12.8",
+    "socket.io": "^4.8.4"
+  }
+}
